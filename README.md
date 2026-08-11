@@ -1,6 +1,6 @@
 # Hari Vinayak
 
-Full-stack developer from Guntur, India. I work mostly with Next.js, React, Node and Python, and I like building things that actually run — pages people use, apps that ship, small tools that do one thing well.
+Full-stack developer. I work mostly with Next.js, React, Node and Python, and I like building things that actually run — pages people use, apps that ship, small tools that do one thing well.
 
 ## Things I've built
 
@@ -18,4 +18,4 @@ Full-stack developer from Guntur, India. I work mostly with Next.js, React, Node
 
 Client work (private repos): a multi-division college LMS and an offline-first GIS tracking app for forest patrols.
 
-harivinayak01@gmail.com · [LinkedIn](https://www.linkedin.com/in/HariVinayak) · Guntur, India
+harivinayak01@gmail.com · [LinkedIn](https://www.linkedin.com/in/HariVinayak)
