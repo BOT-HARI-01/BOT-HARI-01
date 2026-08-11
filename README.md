@@ -1,21 +1,21 @@
 # Hari Vinayak
 
-Full-stack engineer shipping real products. Not a demo folder.
+Full-stack developer from Guntur, India. I work mostly with Next.js, React, Node and Python, and I like building things that actually run — pages people use, apps that ship, small tools that do one thing well.
 
-I build tools that do something concrete, then open-source them. My work is split between two buckets:
+## Things I've built
 
-**AI systems that act** — not wrappers around a chatbot. Software that turns an LLM into an operating tool:
+**FIR Robot (aifir)** — Voice kiosk for AP Police that lets people file an FIR by talking. React frontend, local speech-to-text, LLM-driven report generation, text-to-speech, Firebase backend. Built with the Sarvam AI stack for the AP Police hackathon.
 
-- **[LLMBridge](https://github.com/BOT-HARI-01/LLMBridge)** — turns your browser into a programmable API. Local scripts talk to ChatGPT/Gemini through Chrome Native Messaging so you can query a web LLM without paying per-token API fees.
-- **[GirGit](https://github.com/BOT-HARI-01/GirGit)** — desktop AI assistant (Electron + C++) designed to stay invisible on screen-share: local OCR, system audio capture, no telemetry.
-- **[NO-AI-CODE](https://github.com/BOT-HARI-01/NO-AI-CODE)** — C++ written entirely by hand. No autocomplete, no copilot, no LLM. Proof I understand what the machine is doing.
+**LLMBridge** — Lets your own local scripts call ChatGPT or Gemini through the browser via Chrome Native Messaging. You skip per-token API fees and use the browser session you already have.
 
-**Systems work** — desktop software that touches the OS directly:
+**GirGit** — Desktop AI assistant (Electron + C++). Stays invisible during screen-share, does local OCR, captures system audio. No telemetry.
 
-- **[DualSTT](https://github.com/BOT-HARI-01/DualSTT)** — C++ daemon capturing mic + system audio simultaneously, mixing them in real-time and streaming transcripts over WebSockets.
+**DualSTT** — C++ daemon that captures microphone and system audio at the same time, mixes them live, and streams transcripts over WebSockets.
 
-Client work (production, private repos): a multi-division college LMS — 138 pages, 134 API routes, a hardened NL2SQL agent, Judge0 code-grading — and an offline-first GIS field-tracking app for forest patrols (Android + PostGIS backend).
+**WhatsApp Chat Analyzer** — Hackathon project: pulls tasks out of messy group chat logs for an AP Police use case. This one placed runner-up.
 
-Full writeup: [portfolio](https://github.com/BOT-HARI-01/portfolio)
+**PixelPet** — Desktop pet app: Next.js storefront plus a native PySide6 pet, license-key gating and payments. Still in progress — I'll drop the product link here once it's deployed.
+
+Client work (private repos): a multi-division college LMS and an offline-first GIS tracking app for forest patrols.
 
 harivinayak01@gmail.com · [LinkedIn](https://www.linkedin.com/in/HariVinayak) · Guntur, India
