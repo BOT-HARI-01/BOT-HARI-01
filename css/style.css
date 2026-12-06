@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Hari's Ubuntu desktop portfolio — Yaru dark theme
+   Hari's Ubuntu desktop portfolio - Yaru dark theme
    ========================================================================== */
 
 :root {
@@ -470,6 +470,14 @@ kbd {
 .dock-item:hover { background: rgba(255, 255, 255, .07); }
 .dock-item:active img { transform: scale(.97); }
 
+/* Running apps get the Yaru-style translucent rounded tile behind the icon,
+   whether or not their window is focused. */
+.dock-item.has-open {
+  background: rgba(255, 255, 255, .10);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .08);
+}
+.dock-item.has-open:hover { background: rgba(255, 255, 255, .17); }
+
 .dock-item > img {
   width: 44px;
   height: 44px;
@@ -491,22 +499,28 @@ kbd {
   flex: none;
 }
 
-/* running / focus dots */
+/* Running / focus dots: always orange for any open window, slightly larger
+   and a little taller when that window is focused, like the Ubuntu dock. */
 .running-dot {
   position: absolute;
   left: -6px;
   top: 50%;
-  width: 3px;
-  height: 3px;
+  width: 4px;
+  height: 4px;
   border-radius: 999px;
   background: transparent;
   transform: translateY(-50%);
-  transition: background .16s ease, height .16s ease, box-shadow .16s ease;
+  transition: background .16s ease, height .16s ease, box-shadow .16s ease, width .16s ease;
 }
-.dock-item.has-open .running-dot { background: var(--muted); }
-.dock-item.is-active .running-dot {
+.dock-item.has-open .running-dot {
   background: var(--accent);
-  box-shadow: 0 0 7px rgba(233, 84, 32, .9);
+  box-shadow: 0 0 6px rgba(233, 84, 32, .55);
+}
+.dock-item.has-open.is-active .running-dot {
+  width: 4px;
+  height: 6px;
+  background: var(--accent);
+  box-shadow: 0 0 9px rgba(233, 84, 32, .95);
 }
 
 /* dock tooltips */
@@ -726,6 +740,21 @@ body.overview-active #windows {
 .window.dragging { transition: none !important; user-select: none; }
 .window.dragging .window-header { cursor: default; }
 .window.resizing { transition: none !important; }
+
+/* GNOME-style tiling preview shown while a window is dragged to an edge. */
+#snap-preview {
+  position: fixed;
+  z-index: 45;
+  pointer-events: none;
+  opacity: 0;
+  border-radius: var(--radius-window);
+  background: rgba(255, 255, 255, .13);
+  border: 1px solid rgba(255, 255, 255, .30);
+  box-shadow: 0 18px 50px rgba(0, 0, 0, .35), inset 0 1px 0 rgba(255, 255, 255, .12);
+  transition: opacity .12s ease;
+}
+#snap-preview.visible { opacity: 1; }
+#snap-preview.tiled { border-radius: 0; }
 
 /* Resize grips: thin hit areas on every edge plus larger corners. They sit
    inside the rounded window so overflow:hidden doesn't clip them. */
@@ -1838,17 +1867,26 @@ textarea.field-input {
 .resume-scroll {
   flex: 1;
   min-height: 0;
-  overflow: auto;
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  padding: 16px 16px 42px;
+  display: block;
+  overflow: hidden;
+  padding: 12px;
   background:
     radial-gradient(circle at 50% 0%, rgba(255, 255, 255, .035), transparent 45%),
     #1b1821;
   scrollbar-width: thin;
   scrollbar-color: rgba(255, 255, 255, .22) transparent;
 }
+
+.resume-pdf {
+  display: block;
+  width: 100%;
+  height: 100%;
+  min-height: 300px;
+  border: 0;
+  border-radius: 8px;
+  background: #fff;
+}
+.resume-pdf p { color: var(--muted); font-size: 12px; padding: 10px; }
 .resume-scroll::-webkit-scrollbar { width: 8px; height: 8px; }
 .resume-scroll::-webkit-scrollbar-track { background: transparent; }
 .resume-scroll::-webkit-scrollbar-thumb {
@@ -2353,7 +2391,7 @@ textarea.field-input {
 .toast-close:hover { background: rgba(255, 255, 255, .09); color: var(--ink); }
 
 /* ==========================================================================
-   Responsive — phone / tablet
+   Responsive - phone / tablet
    ========================================================================== */
 
 @media (max-width: 860px) {

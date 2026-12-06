@@ -1,5 +1,5 @@
 /* ============================================================
-   Hari's desktop portfolio — content constants.
+   Hari's desktop portfolio - content constants.
    Every fact here comes from DESIGN.md / the resume.
    ============================================================ */
 window.HARI = (() => {
@@ -30,7 +30,7 @@ window.HARI = (() => {
     {
       id: 'about',
       label: 'About',
-      title: 'About — Hari Vinayak',
+      title: 'About · Hari Vinayak',
       subtitle: 'hari@ubuntu',
       icon: 'about.png',
       width: 760,
@@ -41,7 +41,7 @@ window.HARI = (() => {
     {
       id: 'skills',
       label: 'Skills',
-      title: 'Skills — hari@ubuntu',
+      title: 'Skills · hari@ubuntu',
       subtitle: '~/skills',
       icon: 'skills.png',
       width: 860,
@@ -52,7 +52,7 @@ window.HARI = (() => {
     {
       id: 'projects',
       label: 'Projects',
-      title: 'Projects — ~/workspace',
+      title: 'Projects · ~/workspace',
       subtitle: '8 projects · 2 production systems',
       icon: 'projects.png',
       width: 940,
@@ -63,7 +63,7 @@ window.HARI = (() => {
     {
       id: 'contact',
       label: 'Contact',
-      title: 'Contact — New Message',
+      title: 'Contact · New Message',
       subtitle: email,
       icon: 'contact.png',
       width: 720,
@@ -74,7 +74,7 @@ window.HARI = (() => {
     {
       id: 'github',
       label: 'GitHub',
-      title: 'GitHub — BOT-HARI-01',
+      title: 'GitHub · BOT-HARI-01',
       subtitle: 'github.com/BOT-HARI-01',
       icon: 'github-white.png',
       width: 820,
@@ -205,7 +205,7 @@ window.HARI = (() => {
     icon: 'llmbridge.png',
     categories: ['open-source', 'ai'],
     tagline:
-      'Turn your VS Code workspace into a remote MCP server — browser AI tools can safely read and edit your local code.',
+      'Turn your VS Code workspace into a remote MCP server: browser AI tools can safely read and edit your local code.',
     bullets: [
       'MCP server inside VS Code on 127.0.0.1; optional ngrok / Cloudflare tunnels.',
       '48 MCP tools across 11 domains: files, code navigation, safe editing, git, terminal, processes, diagnostics & tests, HTTP, context, workspace, debugger.',
@@ -226,7 +226,7 @@ window.HARI = (() => {
   const projects = [
     {
       id: 'hclms',
-      name: 'HCLMS — Multi-College LMS',
+      name: 'HCLMS: Multi-College LMS',
       badge: 'Production',
       categories: ['production'],
       year: '2026',
@@ -238,7 +238,7 @@ window.HARI = (() => {
     },
     {
       id: 'aifir',
-      name: 'Aifir — Voice FIR Kiosk',
+      name: 'Aifir: Voice FIR Kiosk',
       badge: 'Production',
       categories: ['production'],
       year: '2026',
@@ -250,7 +250,7 @@ window.HARI = (() => {
     },
     {
       id: 'nstr',
-      name: 'NSTR Patrol — Offline-First GIS',
+      name: 'NSTR Patrol: Offline-First GIS',
       badge: 'Production',
       categories: ['production'],
       year: '2026',
@@ -262,7 +262,7 @@ window.HARI = (() => {
     },
     {
       id: 'girgit',
-      name: 'GirGit — Invisible AI Overlay',
+      name: 'GirGit: Invisible AI Overlay',
       badge: 'Open Source',
       categories: ['open-source'],
       year: '2025',
@@ -335,7 +335,7 @@ window.HARI = (() => {
         color: '#3178c6',
         stars: 2,
         description:
-          'Turn your browser into a programmable API — local scripts talk to ChatGPT/Gemini over Chrome Native Messaging.',
+          'Turn your browser into a programmable API: local scripts talk to ChatGPT/Gemini over Chrome Native Messaging.',
         url: 'https://github.com/BOT-HARI-01/LLMBridge'
       },
       {
@@ -353,7 +353,7 @@ window.HARI = (() => {
         color: '',
         stars: 2,
         description:
-          'Desktop AI assistant (Electron + C++) that stays invisible on screen-share — local OCR, system audio, no telemetry.',
+          'Desktop AI assistant (Electron + C++) that stays invisible on screen-share, with local OCR, system audio, and no telemetry.',
         url: 'https://github.com/BOT-HARI-01/GirGit_OG'
       },
       {
@@ -386,7 +386,7 @@ window.HARI = (() => {
         language: 'JavaScript',
         color: '#f1e05a',
         stars: 0,
-        description: 'Archived — chat analysis experiments.',
+        description: 'Archived: chat analysis experiments.',
         url: 'https://github.com/BOT-HARI-01/WhatsApp-chat-analysis'
       },
       {
@@ -394,7 +394,7 @@ window.HARI = (() => {
         language: 'JavaScript',
         color: '#f1e05a',
         stars: 0,
-        description: 'Web app — lna-web-three.vercel.app.',
+        description: 'Web app: lna-web-three.vercel.app.',
         url: 'https://github.com/BOT-HARI-01/lna_web'
       },
       {

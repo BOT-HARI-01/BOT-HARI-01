@@ -1,5 +1,5 @@
 /* ============================================================
-   Hari's desktop — window manager, dock, overview, gestures.
+   Hari's desktop - window manager, dock, overview, gestures.
    Vanilla JS, no dependencies.
    ============================================================ */
 (function () {
@@ -28,6 +28,7 @@
   const toastsEl = document.getElementById('toasts');
   const workspaceStrip = document.getElementById('workspace-strip');
   const hintEl = document.getElementById('desktop-hint');
+  const snapPreview = document.getElementById('snap-preview');
 
   const isMobile = () => window.matchMedia('(max-width: 860px)').matches;
   const reducedMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -122,6 +123,114 @@
     const left = clamp(rect.left, area.left, Math.max(area.left, area.right - width));
     const top = clamp(rect.top, area.top, Math.max(area.top, area.bottom - height));
     return { left, top, width, height };
+  }
+
+  /* Snap targets: dragging a window to a screen edge tiles it like GNOME.
+     Top = maximize, left/right = half screen, corners = quarter screen. */
+  function snapTargetFor(x, y) {
+    const area = workArea();
+    const edge = 14;
+    const nearTop = y <= area.top + edge;
+    const nearBottom = y >= area.bottom - edge;
+    const nearLeft = x <= area.left + edge;
+    const nearRight = x >= area.right - edge;
+    if (nearTop) {
+      if (nearLeft) return 'tl';
+      if (nearRight) return 'tr';
+      return 'top';
+    }
+    if (nearBottom) {
+      if (nearLeft) return 'bl';
+      if (nearRight) return 'br';
+    }
+    if (nearLeft) return 'left';
+    if (nearRight) return 'right';
+    return null;
+  }
+
+  function snapRectFor(target) {
+    const area = workArea();
+    const midX = area.left + Math.round(area.width / 2);
+    const midY = area.top + Math.round(area.height / 2);
+    if (target === 'top') {
+      return { left: area.left, top: area.top, width: area.width, height: area.height };
+    }
+    if (target === 'left') {
+      return { left: area.left, top: area.top, width: midX - area.left, height: area.height };
+    }
+    if (target === 'right') {
+      return { left: midX, top: area.top, width: area.right - midX, height: area.height };
+    }
+    if (target === 'tl') {
+      return {
+        left: area.left,
+        top: area.top,
+        width: midX - area.left,
+        height: midY - area.top
+      };
+    }
+    if (target === 'tr') {
+      return {
+        left: midX,
+        top: area.top,
+        width: area.right - midX,
+        height: midY - area.top
+      };
+    }
+    if (target === 'bl') {
+      return {
+        left: area.left,
+        top: midY,
+        width: midX - area.left,
+        height: area.bottom - midY
+      };
+    }
+    if (target === 'br') {
+      return {
+        left: midX,
+        top: midY,
+        width: area.right - midX,
+        height: area.bottom - midY
+      };
+    }
+    return { left: area.left, top: area.top, width: area.width, height: area.height };
+  }
+
+  function showSnapPreview(target) {
+    if (!snapPreview) return;
+    const rect = snapRectFor(target);
+    snapPreview.style.left = `${rect.left}px`;
+    snapPreview.style.top = `${rect.top}px`;
+    snapPreview.style.width = `${rect.width}px`;
+    snapPreview.style.height = `${rect.height}px`;
+    snapPreview.classList.add('visible');
+    snapPreview.classList.toggle('tiled', target !== 'top');
+  }
+
+  function hideSnapPreview() {
+    if (!snapPreview) return;
+    snapPreview.classList.remove('visible', 'tiled');
+  }
+
+  function applySnap(entry, target, fromRect) {
+    const el = entry.el;
+    el.classList.remove('dragging');
+    el.style.transform = '';
+    if (target === 'top') {
+      entry.prevRect = { ...fromRect };
+      entry.maximized = true;
+      el.classList.add('maximized');
+      applyRect(entry, desktopMaxRect(), true);
+      setMaxButton(entry, true);
+    } else {
+      const rect = snapRectFor(target);
+      entry.maximized = false;
+      el.classList.remove('maximized');
+      applyRect(entry, rect, true);
+      entry.desktopRect = { ...rect };
+      setMaxButton(entry, false);
+    }
+    if (state.overviewOpen) setTimeout(renderOverviewContent, 210);
   }
 
   function centeredRect(app, offset) {
@@ -404,6 +513,7 @@
     const startX = event.clientX;
     const startY = event.clientY;
     let started = false;
+    let snapTarget = null;
     let nx = rect.left;
     let ny = rect.top;
     let frame = null;
@@ -419,6 +529,11 @@
       }
       nx = clamp(rect.left + dx, area.left, Math.max(area.left, area.right - rect.width));
       ny = clamp(rect.top + dy, area.top, Math.max(area.top, area.bottom - rect.height));
+
+      snapTarget = snapTargetFor(ev.clientX, ev.clientY);
+      if (snapTarget) showSnapPreview(snapTarget);
+      else hideSnapPreview();
+
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = null;
@@ -426,31 +541,39 @@
       });
     };
 
-    const finishDrag = () => {
+    const finishDrag = (cancelled) => {
       document.removeEventListener('pointermove', onMove);
-      document.removeEventListener('pointerup', finishDrag);
-      document.removeEventListener('pointercancel', finishDrag);
+      document.removeEventListener('pointerup', onUp);
+      document.removeEventListener('pointercancel', onCancel);
       if (frame) {
         cancelAnimationFrame(frame);
         frame = null;
       }
-      if (started) {
-        el.style.left = `${nx}px`;
-        el.style.top = `${ny}px`;
-        el.style.transform = '';
-        entry.rect = { left: nx, top: ny, width: rect.width, height: rect.height };
-        entry.desktopRect = { ...entry.rect };
-        requestAnimationFrame(() => el.classList.remove('dragging'));
-        if (state.overviewOpen) renderOverviewContent();
-      } else {
+      hideSnapPreview();
+      if (!started) {
         el.classList.remove('dragging');
         el.style.transform = '';
+        return;
       }
+      if (snapTarget && !cancelled) {
+        applySnap(entry, snapTarget, rect);
+        return;
+      }
+      el.style.left = `${nx}px`;
+      el.style.top = `${ny}px`;
+      el.style.transform = '';
+      entry.rect = { left: nx, top: ny, width: rect.width, height: rect.height };
+      entry.desktopRect = { ...entry.rect };
+      requestAnimationFrame(() => el.classList.remove('dragging'));
+      if (state.overviewOpen) renderOverviewContent();
     };
 
+    const onUp = () => finishDrag(false);
+    const onCancel = () => finishDrag(true);
+
     document.addEventListener('pointermove', onMove);
-    document.addEventListener('pointerup', finishDrag);
-    document.addEventListener('pointercancel', finishDrag);
+    document.addEventListener('pointerup', onUp);
+    document.addEventListener('pointercancel', onCancel);
   }
 
   function startResize(entry, event, dir) {
@@ -642,7 +765,6 @@
     if (id === 'skills') bindSkills(body);
     else if (id === 'projects') bindProjects(body, entry);
     else if (id === 'contact') bindContact(body);
-    else if (id === 'resume') bindResume(entry, body);
 
     body.addEventListener('scroll', () => updateScrollInfo(entry), { passive: true });
     requestAnimationFrame(() => updateScrollInfo(entry));
@@ -762,42 +884,6 @@
 
     const copyButton = body.querySelector('[data-action="copy-email"]');
     if (copyButton) copyButton.addEventListener('click', copyEmail);
-  }
-
-  function bindResume(entry, body) {
-    const paper = body.querySelector('.resume-paper');
-    const level = body.querySelector('[data-zoom-level]');
-    if (!paper) return;
-
-    const applyZoom = () => {
-      paper.style.setProperty('--paper-zoom', entry.zoom.toFixed(2));
-      if (level) level.textContent = `${Math.round(entry.zoom * 100)}%`;
-      if (entry.resumeUpdate) requestAnimationFrame(entry.resumeUpdate);
-    };
-    applyZoom();
-
-    body.querySelectorAll('[data-action="zoom-in"], [data-action="zoom-out"]').forEach((button) => {
-      button.addEventListener('click', () => {
-        const step = button.dataset.action === 'zoom-in' ? 0.1 : -0.1;
-        entry.zoom = clamp(Math.round((entry.zoom + step) * 10) / 10, 0.7, 1.4);
-        applyZoom();
-      });
-    });
-
-    const printButton = body.querySelector('[data-action="print"]');
-    if (printButton) printButton.addEventListener('click', () => window.print());
-
-    const scroll = body.querySelector('.resume-scroll');
-    if (scroll) {
-      entry.resumeUpdate = () => {
-        const more =
-          scroll.scrollHeight > scroll.clientHeight + 2 &&
-          scroll.scrollTop + scroll.clientHeight < scroll.scrollHeight - 2;
-        entry.el.classList.toggle('resume-more', more);
-      };
-      scroll.addEventListener('scroll', entry.resumeUpdate, { passive: true });
-      requestAnimationFrame(entry.resumeUpdate);
-    }
   }
 
   async function copyEmail() {
@@ -1022,7 +1108,7 @@
       const wrap = document.createElement('div');
       wrap.className = 'overview-empty';
       wrap.innerHTML = `
-        <p>No windows open — pick an app from the dock</p>
+        <p>No windows open. Pick an app from the dock</p>
         <div class="overview-app-grid">
           ${H.dockApps
             .map(
@@ -1615,13 +1701,13 @@
     showToast({
       icon: 'apps.png',
       title: "Welcome to Hari's desktop",
-      body: 'Open an app from the dock — or swipe up with three fingers to see Activities.',
+      body: 'Open an app from the dock, or swipe up with three fingers to see Activities.',
       onDismiss: () => setTimeout(maybeShowHint, 400)
     });
     try {
       localStorage.setItem('hari-welcome', '1');
     } catch (error) {
-      /* storage unavailable — still show the welcome once per load */
+      /* storage unavailable - still show the welcome once per load */
     }
   }
 

@@ -312,7 +312,7 @@
               <div class="field-row message-row">
                 <span class="field-label">Message</span>
                 <textarea class="field-input" name="message"
-                          placeholder="Hi Hari — I'd love to talk about…" aria-label="Message"></textarea>
+                          placeholder="Hi Hari, I'd love to talk about…" aria-label="Message"></textarea>
               </div>
             </div>
             <div class="composer-actions">
@@ -401,7 +401,7 @@
   /* ── Resume / document viewer ──────────────────────────────── */
   function resume() {
     const p = H.profile;
-    const r = H.resume;
+    const file = p.resumeFile;
 
     return `
       <div class="view resume-view">
@@ -411,100 +411,17 @@
             <span>${escapeHTML(p.resumeName)}</span>
           </div>
           <div class="doc-actions">
-            <span class="page-indicator">1 / 1</span>
-            <button class="doc-btn doc-icon-btn" type="button" data-action="zoom-out" aria-label="Zoom out" title="Zoom out">−</button>
-            <span class="zoom-level" data-zoom-level>100%</span>
-            <button class="doc-btn doc-icon-btn" type="button" data-action="zoom-in" aria-label="Zoom in" title="Zoom in">+</button>
-            <a class="doc-btn" href="${p.resumeFile}" download="${p.resumeName}">Download</a>
-            <a class="doc-btn" href="${p.resumeFile}" target="_blank" rel="noopener noreferrer">Open PDF</a>
-            <button class="doc-btn" type="button" data-action="print">Print</button>
+            <a class="doc-btn" href="${file}" download="${escapeHTML(p.resumeName)}">Download</a>
+            <a class="doc-btn" href="${file}" target="_blank" rel="noopener noreferrer">Open PDF</a>
           </div>
         </div>
 
         <div class="resume-scroll">
-          <article class="resume-paper" id="resume-paper" aria-label="Résumé">
-            <header class="paper-head">
-              <h1 class="paper-name">${escapeHTML(p.fullName)}</h1>
-              <div class="paper-role">${escapeHTML(p.role)}</div>
-              <div class="paper-contact">
-                <span>${escapeHTML(p.email)}</span><span class="sep">·</span>
-                <span>${escapeHTML(p.phone)}</span><span class="sep">·</span>
-                <span>linkedin.com/in/harivinayak</span><span class="sep">·</span>
-                <span>github.com/BOT-HARI-01</span>
-              </div>
-            </header>
-
-            <section class="paper-section">
-              <h2>Summary</h2>
-              <p>${escapeHTML(r.summary)}</p>
-            </section>
-
-            <section class="paper-section paper-skills">
-              <h2>Skills</h2>
-              ${r.skills
-                .map(
-                  (s) =>
-                    `<p><strong>${escapeHTML(s.label)}:</strong> ${escapeHTML(s.value)}</p>`
-                )
-                .join('')}
-            </section>
-
-            <div class="paper-columns">
-              <div class="paper-main">
-                <section class="paper-section">
-                  <h2>Projects</h2>
-                  ${r.projects
-                    .map(
-                      (proj) => `
-                      <article class="paper-entry">
-                        <div class="paper-entry-head">
-                          <h3>${escapeHTML(proj.name)}</h3>
-                          <span class="when">${escapeHTML(proj.year)}</span>
-                        </div>
-                        <div class="paper-tech">${escapeHTML(proj.tech)}</div>
-                        <ul>${proj.bullets.map((b) => `<li>${escapeHTML(b)}</li>`).join('')}</ul>
-                      </article>`
-                    )
-                    .join('')}
-                </section>
-              </div>
-
-              <aside class="paper-side">
-                <section class="paper-section">
-                  <h2>Experience</h2>
-                  ${r.experience
-                    .map(
-                      (job) => `
-                      <article class="paper-entry">
-                        <div class="paper-entry-head">
-                          <h3>${escapeHTML(job.role)}</h3>
-                          <span class="when">${escapeHTML(job.date)}</span>
-                        </div>
-                        <div class="paper-tech">${escapeHTML(job.org)}${
-                          job.place ? ` · ${escapeHTML(job.place)}` : ''
-                        }</div>
-                        <ul>${job.bullets.map((b) => `<li>${escapeHTML(b)}</li>`).join('')}</ul>
-                      </article>`
-                    )
-                    .join('')}
-                </section>
-
-                <section class="paper-section">
-                  <h2>Education</h2>
-                  <article class="paper-entry">
-                    <div class="paper-entry-head">
-                      <h3>${escapeHTML(H.education.degree)}</h3>
-                      <span class="when">${escapeHTML(H.education.date)}</span>
-                    </div>
-                    <div class="paper-tech">${escapeHTML(H.education.school)}</div>
-                    <p class="paper-line">CGPA: ${escapeHTML(H.education.cgpa)} · ${escapeHTML(
-      H.education.badge
-    )}</p>
-                  </article>
-                </section>
-              </aside>
-            </div>
-          </article>
+          <iframe class="resume-pdf" src="${file}#navpanes=0&zoom=page-width" title="Résumé PDF" loading="lazy">
+            <p>This browser cannot show the PDF inline.
+              <a href="${file}" target="_blank" rel="noopener noreferrer">Open the résumé PDF</a>.
+            </p>
+          </iframe>
         </div>
       </div>`;
   }

@@ -1,4 +1,4 @@
-# Hari's Linux-Desktop Portfolio — Design & Build Spec
+# Hari's Linux-Desktop Portfolio - Design & Build Spec
 
 A single-page portfolio that looks and behaves like **Hari's actual Ubuntu/GNOME desktop**
 (matching the reference screenshots: dark Yaru theme, left dock, top bar, purple/pink
@@ -90,7 +90,7 @@ font-family: 'Ubuntu', 'Ubuntu Sans', 'Cantarell', system-ui, sans-serif; /* loa
 - **Left:** `Activities` button (opens/closes overview; active state = overview open).
 - **Center:** live clock. Default format exactly like his screenshot: `Dec 5 22:46`
   (month short + day + 24h HH:MM), updating every second; tooltip/full date on click
-  (clicking clock toggles a small "calendar" popover with month grid — nice-to-have).
+  (clicking clock toggles a small "calendar" popover with month grid - nice-to-have).
 - **Right:** tray cluster: wifi, volume, battery (86%), power, chevron. 16px inline SVG
   glyphs, 70% white, hover 100%. Small hover tooltips.
 - Top bar must stay above windows and overview (z-index order: dock 60, topbar 70,
@@ -102,14 +102,14 @@ font-family: 'Ubuntu', 'Ubuntu Sans', 'Cantarell', system-ui, sans-serif; /* loa
 - Width ~64px, padding 10px 8px, gap 4px, radius 20px, `--dock-bg`, `blur(20px)`
   saturate(1.2), 1px `--stroke`, shadow.
 - Items (in order), 46px icons, 6px padding, radius 12px:
-  1. About — `assets/icons/about.png` — label `About`
-  2. Skills — `assets/icons/skills.png` — label `Skills`
-  3. Projects — `assets/icons/projects.png` — label `Projects`
-  4. Contact — `assets/icons/contact.png` — label `Contact`
-  5. GitHub — `assets/icons/github-white.png` — label `GitHub`
-  6. Resume — `assets/icons/resume.png` — label `Résumé`
+  1. About - `assets/icons/about.png` - label `About`
+  2. Skills - `assets/icons/skills.png` - label `Skills`
+  3. Projects - `assets/icons/projects.png` - label `Projects`
+  4. Contact - `assets/icons/contact.png` - label `Contact`
+  5. GitHub - `assets/icons/github-white.png` - label `GitHub`
+  6. Resume - `assets/icons/resume.png` - label `Résumé`
   - divider (1px, 40% width, `--stroke`)
-  7. Apps — `assets/icons/apps.png` — label `Show Applications` — toggles overview
+  7. Apps - `assets/icons/apps.png` - label `Show Applications` - toggles overview
 - Hover: icon scales to 1.12, tooltip appears to the right (`<span class="tip">`) with
   app name + shortcut hint (`Super+1` … `Super+6`).
 - **Running indicator:** a 3px rounded dot to the left of the icon for every open window
@@ -136,7 +136,7 @@ Create a generic window component. Each window:
   - Drag anywhere on the headerbar (pointer events, not just title text). Double-click
     toggles maximize. Cursor `default` (like GNOME).
 - Active window: headerbar `--headerbar`, full opacity, stronger shadow, orange focus line?
-  No — GNOME uses subtle difference. Active headerbar lighter, inactive slightly transparent.
+  No - GNOME uses subtle difference. Active headerbar lighter, inactive slightly transparent.
   Clicking anywhere in a window raises it (z-index counter).
 - Minimize: animate scale/translate toward the dock icon, then `display:none`; dock dot stays.
 - Maximize: fill desktop area between top bar and bottom (12px margins), rounded 0 or 10px.
@@ -150,7 +150,7 @@ Create a generic window component. Each window:
 
 ### 3.4 Activities overview (3-finger gesture)
 
-This is the signature interaction — replicate the GNOME overview in screenshot 1.
+This is the signature interaction - replicate the GNOME overview in screenshot 1.
 
 - Trigger:
   - **3-finger swipe up** on touch devices: track `touchstart` with exactly 3 touches,
@@ -164,15 +164,15 @@ This is the signature interaction — replicate the GNOME overview in screenshot
 - Visual: wallpaper stays, dim + blur slightly (`backdrop-filter: blur(10px)` on an overlay,
   wallpaper visible beneath). Show:
   - Centered search field at top (~600px wide, pill, dark translucent, search glyph):
-    `Type to search` — filters apps/windows; results list below; `Enter` opens the first
+    `Type to search` - filters apps/windows; results list below; `Enter` opens the first
     result; `↓/↑` moves selection; `Escape` clears then closes.
   - Open-window thumbnails arranged in a responsive grid, centered. Each thumbnail is a live
     scaled clone of the window (use `transform: scale()` on a cloned node with
     `pointer-events:none`, or screenshot-less live preview) with a title label above/below
     and a close (×) button on hover. Clicking focuses the real window and closes overview.
-  - If no windows are open: show a friendly empty state ("No windows open — pick an app from
+  - If no windows are open: show a friendly empty state ("No windows open - pick an app from
     the dock") plus an app grid of the 6 apps.
-  - Bottom: workspace strip — a pill with 4 small dots/workspaces; workspace 1 active
+  - Bottom: workspace strip - a pill with 4 small dots/workspaces; workspace 1 active
     (orange). Clicking another workspace just selects it visually (single workspace content).
 - Animate in ~200ms (fade + slight scale of thumbnails). Respect reduced motion.
 - Add a first-visit toast (see toasts) that teaches the gesture.
@@ -183,7 +183,7 @@ This is the signature interaction — replicate the GNOME overview in screenshot
   1px stroke, shadow, app icon + bold title + one-line body + close ×.
 - Auto-dismiss after 5s, hover pauses.
 - On first load (once, localStorage `hari-welcome`): icon `apps.png`,
-  title `Welcome to Hari's desktop`, body `Open an app from the dock — or swipe up with
+  title `Welcome to Hari's desktop`, body `Open an app from the dock - or swipe up with
   three fingers to see Activities.`
 - On email copy: title `Copied`, body `harivinayak01@gmail.com is on your clipboard.`
 - On Send (contact): title `Opening your mail app`, body `If nothing happens, email
@@ -193,7 +193,7 @@ This is the signature interaction — replicate the GNOME overview in screenshot
 
 ## 4. Window content (exact content)
 
-### 4.1 About — title `About — Hari Vinayak`, subtitle `hari@ubuntu`
+### 4.1 About - title `About - Hari Vinayak`, subtitle `hari@ubuntu`
 
 Layout: hero + summary + two-column (Experience | Education) + quick facts.
 
@@ -204,7 +204,7 @@ Hero:
 - Status pill: green dot + `Open to opportunities`.
 - Short line: `Building full-stack web products, voice kiosks and browser/desktop AI tools.`
 - Contact chips (real icons): Email (`contact.png`), LinkedIn (`linkedin.png`),
-  GitHub (`github-white.png`), Phone (inline text, no icon needed) — chips open links.
+  GitHub (`github-white.png`), Phone (inline text, no icon needed) - chips open links.
   Use `mailto:harivinayak01@gmail.com`, `https://linkedin.com/in/harivinayak`,
   `https://github.com/BOT-HARI-01`, `tel:+918520895467`.
 
@@ -224,15 +224,15 @@ Experience timeline:
    - Translated UI/UX designs into responsive, accessible interfaces with Tailwind CSS.
 
 Education:
-- **B.Tech, Computer Science** — Vasireddy Venkatadri Institute of Technology —
-  `2022 – 2026` — CGPA **8.0**
+- **B.Tech, Computer Science** - Vasireddy Venkatadri Institute of Technology -
+  `2022 – 2026` - CGPA **8.0**
 - Badge: **Runner-up, AP Government Police Hackathon 2025**
 
-Quick facts row: `B.Tech CSE` · `CGPA 8.0` · `4+ years building` (avoid invented numbers —
+Quick facts row: `B.Tech CSE` · `CGPA 8.0` · `4+ years building` (avoid invented numbers -
 use only `CGPA 8.0`, `2026 graduate`, `India`). Use three small stat cards:
 `8.0 CGPA`, `2026 Graduate`, `4 shipped products`.
 
-### 4.2 Skills — title `Skills — hari@ubuntu`, subtitle `~/skills`
+### 4.2 Skills - title `Skills - hari@ubuntu`, subtitle `~/skills`
 
 Top: terminal strip with three dots and a one-liner:
 ```
@@ -249,9 +249,9 @@ PNG icon 28px + name, dark translucent tile, hover lift. Category → skills:
   PostGIS `postgis.png`, SQLite `sqlite.png`
 - **Infra:** Docker `docker.png`, Git `git.png`, GitHub Actions `githubactions.png`,
   Linux `linux.png`
-- **AI:** OpenAI / LLM APIs `openai.png`, MCP servers `githubactions.png`? — use
+- **AI:** OpenAI / LLM APIs `openai.png`, MCP servers `githubactions.png`? - use
   `openai.png` for LLM APIs, `vscode.png` for MCP tooling, and a text tile for
-  "Tool-calling agents" and "Sarvam AI (STT/LLM/TTS)" (no logo available — use a small
+  "Tool-calling agents" and "Sarvam AI (STT/LLM/TTS)" (no logo available - use a small
   monogram tile with letters `SA`/`TC` styled consistently, not an imported icon).
 - **Mobile / Tools:** Kotlin `kotlin.png`, C++ `cpp.png`, VS Code `vscode.png`,
   Chrome `chrome.png`, Firefox `firefox.png`, WhatsApp `whatsapp.png`, MongoDB `mongodb.png`
@@ -260,14 +260,14 @@ Sidebar categories: Frontend, Backend, Infra & DevOps, AI & LLMs, Mobile & Tools
 Add a "core stack" callout: `TypeScript · React · Next.js · Node · Python · PostgreSQL · Docker`.
 Do NOT show proficiency bars or percentages.
 
-### 4.3 Projects — title `Projects — ~/workspace`, subtitle `8 projects · 2 production systems`
+### 4.3 Projects - title `Projects - ~/workspace`, subtitle `8 projects · 2 production systems`
 
 Filter pills: `All`, `Open Source`, `Production`, `AI`, `For Fun` (single-select).
 
-**Featured card — LLMBridge** (must be first, visually larger, gradient border/orange glow):
+**Featured card - LLMBridge** (must be first, visually larger, gradient border/orange glow):
 - Icon `assets/icons/llmbridge.png` (64px, rounded 14px).
 - Title **LLMBridge** · badge `Open Source` · `v0.4.0` · `MIT`.
-- Tagline: *Turn your VS Code workspace into a remote MCP server — browser AI tools can
+- Tagline: *Turn your VS Code workspace into a remote MCP server - browser AI tools can
   safely read and edit your local code.*
 - Bullets:
   - MCP server inside VS Code on `127.0.0.1`; optional ngrok / Cloudflare tunnels.
@@ -284,22 +284,22 @@ Filter pills: `All`, `Open Source`, `Production`, `AI`, `For Fun` (single-select
 **Grid cards** (icon = first relevant tech PNG from assets, on a colored monogram tile if
 no logo fits; year · tags · 1–2 line description · GitHub link at bottom):
 
-1. **HCLMS — Multi-College LMS** · `Production` · 2026 · icon `nextjs.png`
+1. **HCLMS - Multi-College LMS** · `Production` · 2026 · icon `nextjs.png`
    Production LMS serving 5 college divisions, 10 roles and ~500 students: 138 pages,
    134 API routes, 31-model Prisma schema. Natural-language→SQL tool with scope validation;
    CodeMirror 6 + Judge0 coding tests for 200 concurrent examinees; HMAC auth + fail-closed
    RBAC; S3/Supabase storage.
    Chips: Next.js 16, React 19, TypeScript, Prisma, PostgreSQL, Judge0.
-2. **Aifir — Voice FIR Kiosk** · `Production` · 2026 · icon `react.png`
+2. **Aifir - Voice FIR Kiosk** · `Production` · 2026 · icon `react.png`
    Voice kiosk for FIR filing (speech-to-text → LLM report → TTS) deployed across police
    stations for daily use by 100+ people. Modular React flows (FIR, kiosk, dashboard).
    Chips: React, Firebase, Sarvam AI.
-3. **NSTR Patrol — Offline-First GIS** · `Production` · 2026 · icon `postgis.png`
+3. **NSTR Patrol - Offline-First GIS** · `Production` · 2026 · icon `postgis.png`
    Node/Express/TypeScript + PostGIS backend (~15 route groups, GIST migrations, Docker
    Compose) with a native Kotlin/Compose Android app: offline MBTiles, SQLite sync, GNSS
    anti-tamper time, sensor telemetry, multi-photo incident reporting.
    Chips: Node.js, Express 5, TypeScript, PostGIS, Kotlin, MapLibre.
-4. **GirGit — Invisible AI Overlay** · `Open Source` · 2025 · icon `vscode.png`
+4. **GirGit - Invisible AI Overlay** · `Open Source` · 2025 · icon `vscode.png`
    Privacy-first, keyboard-driven desktop overlay for ChatGPT & Gemini that stays invisible
    to screen sharing and recording. Electron + C++ native add-on with local OCR and system
    audio, no telemetry.
@@ -318,7 +318,7 @@ no logo fits; year · tags · 1–2 line description · GitHub link at bottom):
    Jupyter/ML workflow.
    Chips: Python, scikit-learn, Jupyter, GeoJSON.
 
-Each card footer: `View on GitHub ↗` → its repo (HCLMS/Aifir/NSTR have no public repo —
+Each card footer: `View on GitHub ↗` → its repo (HCLMS/Aifir/NSTR have no public repo -
 disable the link on those and show `Private / production` instead; honest, no dead links).
 Repo links:
 - GirGit → https://github.com/BOT-HARI-01/GirGit
@@ -327,12 +327,12 @@ Repo links:
 - Crime → https://github.com/BOT-HARI-01/crime-rate-prediction-india
 - LLMBridge → above.
 
-### 4.4 Contact — title `Contact — New Message`, subtitle `harivinayak01@gmail.com`
+### 4.4 Contact - title `Contact - New Message`, subtitle `harivinayak01@gmail.com`
 
 Split layout, styled like a mail composer:
 - Left (form): `To` read-only `harivinayak01@gmail.com`; `Subject` input (default
   `Let's build something`); `Message` textarea (placeholder
-  `Hi Hari — I'd love to talk about…`); primary button **Send message** (orange) builds a
+  `Hi Hari - I'd love to talk about…`); primary button **Send message** (orange) builds a
   `mailto:harivinayak01@gmail.com?subject=…&body=…` and opens it; secondary **Copy email**
   copies the address and fires the toast.
 - Right (direct): rows with real icons and values:
@@ -345,7 +345,7 @@ Split layout, styled like a mail composer:
   (only if not invented; phrase as preference). Location: `India` (from resume context).
 - Keyboard: `Ctrl/Cmd+Enter` in textarea sends.
 
-### 4.5 GitHub — title `GitHub — BOT-HARI-01`, subtitle `github.com/BOT-HARI-01`
+### 4.5 GitHub - title `GitHub - BOT-HARI-01`, subtitle `github.com/BOT-HARI-01`
 
 Header: avatar 64px, **Hari Vinayak** `@BOT-HARI-01`, bio
 `Full-stack developer. Next.js, React, Node, Python. Voice kiosks, browser bridges, desktop tools.`
@@ -354,20 +354,20 @@ Stats: `9 public repos` · `3 followers` · `Joined 2023`. Button `Open GitHub �
 Repo list (static data, sorted newest first). Row: glyph (`github-white.png`), name,
 description, language dot + language, `★ n` when > 0, external-link arrow. Whole row is a
 link. Data:
-- **LLMBridge** — TypeScript — ★2 — *Turn your browser into a programmable API — local scripts talk to ChatGPT/Gemini over Chrome Native Messaging.*
-- **GirGit** — JavaScript — ★1 — *Privacy-first, keyboard-driven desktop overlay for ChatGPT & Gemini that stays invisible to screen sharing until direct UI interaction.*
-- **GirGit_OG** — ★2 — *Desktop AI assistant (Electron + C++) that stays invisible on screen-share — local OCR, system audio, no telemetry.*
-- **crime-rate-prediction-india** — Jupyter Notebook — *Predicting crime rates across Indian states with SVR.*
-- **DualSTT** — C++ — *C++ daemon: capture mic + system audio, mix in real-time, stream transcripts over WebSockets.*
-- **NO-AI-CODE** — C++ — *C++ written entirely by hand. No copilot, no autocomplete, no LLM.*
-- **WhatsApp-chat-analysis** — JavaScript — *Archived — chat analysis experiments.*
-- **lna_web** — JavaScript — *Web app — lna-web-three.vercel.app.*
-- **BOT-HARI-01** — *Profile repository.*
+- **LLMBridge** - TypeScript - ★2 - *Turn your browser into a programmable API - local scripts talk to ChatGPT/Gemini over Chrome Native Messaging.*
+- **GirGit** - JavaScript - ★1 - *Privacy-first, keyboard-driven desktop overlay for ChatGPT & Gemini that stays invisible to screen sharing until direct UI interaction.*
+- **GirGit_OG** - ★2 - *Desktop AI assistant (Electron + C++) that stays invisible on screen-share - local OCR, system audio, no telemetry.*
+- **crime-rate-prediction-india** - Jupyter Notebook - *Predicting crime rates across Indian states with SVR.*
+- **DualSTT** - C++ - *C++ daemon: capture mic + system audio, mix in real-time, stream transcripts over WebSockets.*
+- **NO-AI-CODE** - C++ - *C++ written entirely by hand. No copilot, no autocomplete, no LLM.*
+- **WhatsApp-chat-analysis** - JavaScript - *Archived - chat analysis experiments.*
+- **lna_web** - JavaScript - *Web app - lna-web-three.vercel.app.*
+- **BOT-HARI-01** - *Profile repository.*
 
 Footer note: `Want the full picture? The Projects window has the deep dives.` with a button
 that opens the Projects window (via a custom event / exported global API).
 
-### 4.6 Resume — title `Document Viewer`, subtitle `Hari_Vinayak_Geepalem_Resume.pdf`
+### 4.6 Resume - title `Document Viewer`, subtitle `Hari_Vinayak_Geepalem_Resume.pdf`
 
 Simulate a PDF/document viewer with a light "paper" inside the dark window:
 - Toolbar: filename, page `1 / 1`, zoom −/+, `Download`, `Open PDF` (opens the real file in a
@@ -377,7 +377,7 @@ Simulate a PDF/document viewer with a light "paper" inside the dark window:
   - Header: **Geepalem Hari Vinayak**, `Full-Stack Developer`, contact line (email · phone ·
     linkedin · github).
   - SUMMARY, SKILLS (grouped lines), PROJECTS (5 entries: HCLMS, Aifir, NSTR Patrol,
-    WhatsApp Chat Analyzer, Stealth Window — with the exact bullets/metrics from the resume),
+    WhatsApp Chat Analyzer, Stealth Window - with the exact bullets/metrics from the resume),
     EXPERIENCE (INCUXAI, ZAUTOMATE), EDUCATION (VVIT, 2022–2026, CGPA 8.0, hackathon).
 - The paper may scroll inside the window; keep it readable, no clipped text.
 - Real file for download/open: `assets/docs/Hari_Vinayak_Geepalem_Resume.pdf`.
@@ -394,13 +394,13 @@ hari-portfolio/
   js/views.js       # HTML template functions per window
   js/app.js         # window manager, dock, overview, gesture, clock, toasts
   assets/
-    icons/*.png     # provided — do not replace
+    icons/*.png     # provided - do not replace
     img/wallpaper.jpg, avatar.png, avatar.jpg, favicon.png
     docs/Hari_Vinayak_Geepalem_Resume.pdf
   README.md         # what it is, how to run, how to deploy, how to edit content
 ```
 
-- `index.html`: preloads wallpaper, sets title `Hari Vinayak — Full-Stack Developer`,
+- `index.html`: preloads wallpaper, sets title `Hari Vinayak - Full-Stack Developer`,
   meta description, favicon, Google Fonts Ubuntu (400/500/700) + Ubuntu Mono, then loads
   the three JS files at the end (`defer`).
 - No `innerHTML` with untrusted data; all data is local constants.
