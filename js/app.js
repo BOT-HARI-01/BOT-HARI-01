@@ -59,59 +59,68 @@
      Geometry
      ========================================================== */
 
-  function desktopArea() {
-    if (isMobile()) {
+  // The usable desktop: below the top bar, to the right of the dock, and clear
+  // of the bottom edge (or above the bottom dock on mobile). Windows never
+  // leave this area, so they can't slide under the dock.
+  function workArea() {
+    const mobile = isMobile();
+    if (mobile) {
+      const dockTop = dock ? dock.getBoundingClientRect().top : window.innerHeight - 64;
+      const top = 40;
+      const bottom = Math.max(top + 200, dockTop - 8);
       return {
         left: 8,
-        top: 40,
-        width: Math.max(280, window.innerWidth - 16),
-        height: Math.max(320, window.innerHeight - 124)
+        top,
+        right: window.innerWidth - 8,
+        bottom,
+        width: Math.max(240, window.innerWidth - 16),
+        height: Math.max(200, bottom - top)
       };
     }
+    const dockRight = dock ? dock.getBoundingClientRect().right : 76;
+    const left = Math.max(12, Math.round(dockRight) + 16);
+    const top = 44;
+    const right = window.innerWidth - 12;
+    const bottom = window.innerHeight - 12;
     return {
-      left: 96,
-      top: 44,
-      width: Math.max(360, window.innerWidth - 96 - 24),
-      height: Math.max(260, window.innerHeight - 96)
+      left,
+      top,
+      right,
+      bottom,
+      width: Math.max(300, right - left),
+      height: Math.max(220, bottom - top)
     };
+  }
+
+  function desktopArea() {
+    return workArea();
   }
 
   function sheetRect() {
-    return {
-      left: 8,
-      top: 40,
-      width: Math.max(280, window.innerWidth - 16),
-      height: Math.max(320, window.innerHeight - 124)
-    };
+    const area = workArea();
+    return { left: area.left, top: area.top, width: area.width, height: area.height };
   }
 
   function desktopMaxRect() {
-    return {
-      left: 12,
-      top: 44,
-      width: window.innerWidth - 24,
-      height: window.innerHeight - 44 - 12
-    };
+    const area = workArea();
+    return { left: area.left, top: area.top, width: area.width, height: area.height };
   }
 
   function mobileMaxRect() {
-    return {
-      left: 0,
-      top: 32,
-      width: window.innerWidth,
-      height: window.innerHeight - 32
-    };
+    return sheetRect();
   }
 
   function clampRect(rect) {
     const mobile = isMobile();
-    const minWidth = mobile ? Math.min(280, window.innerWidth - 16) : Math.min(360, window.innerWidth - 16);
-    const minHeight = mobile ? Math.min(320, window.innerHeight - 124) : Math.min(260, window.innerHeight - 96);
-    const maxHeight = mobile ? window.innerHeight - 16 : window.innerHeight - 96;
-    const width = clamp(rect.width, minWidth, window.innerWidth - 16);
+    const area = workArea();
+    const maxWidth = Math.max(240, area.right - area.left);
+    const maxHeight = Math.max(200, area.bottom - area.top);
+    const minWidth = Math.min(mobile ? 280 : 360, maxWidth);
+    const minHeight = Math.min(mobile ? 320 : 260, maxHeight);
+    const width = clamp(rect.width, minWidth, maxWidth);
     const height = clamp(rect.height, minHeight, maxHeight);
-    const left = clamp(rect.left, 8, window.innerWidth - width - 8);
-    const top = clamp(rect.top, mobile ? 40 : 44, window.innerHeight - height - 8);
+    const left = clamp(rect.left, area.left, Math.max(area.left, area.right - width));
+    const top = clamp(rect.top, area.top, Math.max(area.top, area.bottom - height));
     return { left, top, width, height };
   }
 
@@ -219,6 +228,12 @@
       </div>`;
   }
 
+  function resizeHandlesMarkup() {
+    return ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw']
+      .map((dir) => `<span class="resize-handle ${dir}" data-resize="${dir}" aria-hidden="true"></span>`)
+      .join('');
+  }
+
   function openWindow(id, options) {
     if (!appById.has(id)) return;
     const existing = state.windows.get(id);
@@ -244,7 +259,8 @@
         ${windowTitleMarkup(app)}
         ${controlsMarkup()}
       </header>
-      <div class="window-body">${V.render(id)}</div>`;
+      <div class="window-body">${V.render(id)}</div>
+      ${resizeHandlesMarkup()}`;
 
     let rect;
     if (isMobile()) {
@@ -372,6 +388,10 @@
     });
 
     header.addEventListener('pointerdown', (event) => startDrag(entry, event));
+
+    el.querySelectorAll('[data-resize]').forEach((handle) => {
+      handle.addEventListener('pointerdown', (event) => startResize(entry, event, handle.dataset.resize));
+    });
   }
 
   function startDrag(entry, event) {
@@ -380,6 +400,7 @@
 
     const el = entry.el;
     const rect = currentRect(entry);
+    const area = workArea();
     const startX = event.clientX;
     const startY = event.clientY;
     let started = false;
@@ -396,8 +417,8 @@
         el.classList.add('dragging');
         el.style.transform = 'translate(0px, 0px)';
       }
-      nx = clamp(rect.left + dx, 8, window.innerWidth - rect.width - 8);
-      ny = clamp(rect.top + dy, 44, window.innerHeight - rect.height - 8);
+      nx = clamp(rect.left + dx, area.left, Math.max(area.left, area.right - rect.width));
+      ny = clamp(rect.top + dy, area.top, Math.max(area.top, area.bottom - rect.height));
       if (frame) return;
       frame = requestAnimationFrame(() => {
         frame = null;
@@ -430,6 +451,79 @@
     document.addEventListener('pointermove', onMove);
     document.addEventListener('pointerup', finishDrag);
     document.addEventListener('pointercancel', finishDrag);
+  }
+
+  function startResize(entry, event, dir) {
+    if (event.button !== 0 || isMobile() || entry.maximized || entry.minimized || entry.closing) return;
+    event.preventDefault();
+    event.stopPropagation();
+
+    const el = entry.el;
+    const rect = currentRect(entry);
+    const area = workArea();
+    const startX = event.clientX;
+    const startY = event.clientY;
+    const minWidth = Math.min(360, area.right - area.left);
+    const minHeight = Math.min(260, area.bottom - area.top);
+    let next = { ...rect };
+
+    el.classList.add('resizing');
+    document.body.style.userSelect = 'none';
+
+    const onMove = (ev) => {
+      const dx = ev.clientX - startX;
+      const dy = ev.clientY - startY;
+      let { left, top, width, height } = rect;
+
+      if (dir.includes('e')) {
+        width = clamp(rect.width + dx, minWidth, area.right - rect.left);
+      }
+      if (dir.includes('s')) {
+        height = clamp(rect.height + dy, minHeight, area.bottom - rect.top);
+      }
+      if (dir.includes('w')) {
+        const right = rect.left + rect.width;
+        left = clamp(rect.left + dx, area.left, right - minWidth);
+        width = right - left;
+      }
+      if (dir.includes('n')) {
+        const bottom = rect.top + rect.height;
+        top = clamp(rect.top + dy, area.top, bottom - minHeight);
+        height = bottom - top;
+      }
+
+      next = { left, top, width, height };
+      el.style.left = `${left}px`;
+      el.style.top = `${top}px`;
+      el.style.width = `${width}px`;
+      el.style.height = `${height}px`;
+    };
+
+    const finishResize = () => {
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', finishResize);
+      document.removeEventListener('pointercancel', finishResize);
+      el.classList.remove('resizing');
+      document.body.style.userSelect = '';
+      next = {
+        left: Math.round(next.left),
+        top: Math.round(next.top),
+        width: Math.round(next.width),
+        height: Math.round(next.height)
+      };
+      el.style.left = `${next.left}px`;
+      el.style.top = `${next.top}px`;
+      el.style.width = `${next.width}px`;
+      el.style.height = `${next.height}px`;
+      entry.rect = { ...next };
+      entry.desktopRect = { ...next };
+      if (typeof updateScrollInfo === 'function') updateScrollInfo(entry);
+      if (state.overviewOpen) renderOverviewContent();
+    };
+
+    document.addEventListener('pointermove', onMove);
+    document.addEventListener('pointerup', finishResize);
+    document.addEventListener('pointercancel', finishResize);
   }
 
   function minimizeWindow(entry) {

@@ -26,7 +26,18 @@ GitHub Pages, or any bucket/CDN. There is nothing to compile.
 
 - **Netlify / Vercel:** publish directory = project root, no build command.
 - **Cloudflare Pages:** framework preset = `None`, build command = empty, output = `/`.
-- **GitHub Pages:** push the folder contents to a Pages branch.
+- **GitHub Pages:** this repo publishes from the `gh-pages` branch of
+  `BOT-HARI-01/BOT-HARI-01` → <https://bot-hari-01.github.io/BOT-HARI-01/>.
+  In **Settings → Pages**, set Source = *Deploy from a branch*, Branch = `gh-pages`,
+  folder = `/ (root)`. The `main` branch keeps the GitHub profile README.
+
+Branches in this repo:
+
+| Branch | What it holds |
+| --- | --- |
+| `main` | The GitHub profile README (untouched by the site). |
+| `master` | Snapshot of the portfolio before the window-resize/dock-bounds work. |
+| `gh-pages` | Current portfolio, served by GitHub Pages. |
 
 ## Controls
 
@@ -38,6 +49,7 @@ GitHub Pages, or any bucket/CDN. There is nothing to compile.
 | Close Activities | `Esc`, click the wallpaper, swipe down, or scroll down outside the search field |
 | Close focused window | `Esc` |
 | Move a window | Drag its header bar |
+| Resize a window | Drag any edge or corner (windows stay clear of the dock) |
 | Maximize / restore | Double-click the header bar or use the window control |
 | Switch workspace dot | Click a dot in the overview (visual only) |
 | Send a message | `Ctrl`/`Cmd`+`Enter` in the message box |
