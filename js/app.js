@@ -765,6 +765,7 @@
     if (id === 'skills') bindSkills(body);
     else if (id === 'projects') bindProjects(body, entry);
     else if (id === 'contact') bindContact(body);
+    else if (id === 'resume') bindResume(entry, body);
 
     body.addEventListener('scroll', () => updateScrollInfo(entry), { passive: true });
     requestAnimationFrame(() => updateScrollInfo(entry));
@@ -884,6 +885,42 @@
 
     const copyButton = body.querySelector('[data-action="copy-email"]');
     if (copyButton) copyButton.addEventListener('click', copyEmail);
+  }
+
+  function bindResume(entry, body) {
+    const paper = body.querySelector('.resume-paper');
+    const level = body.querySelector('[data-zoom-level]');
+    if (!paper) return;
+
+    const applyZoom = () => {
+      paper.style.setProperty('--paper-zoom', entry.zoom.toFixed(2));
+      if (level) level.textContent = `${Math.round(entry.zoom * 100)}%`;
+      if (entry.resumeUpdate) requestAnimationFrame(entry.resumeUpdate);
+    };
+    applyZoom();
+
+    body.querySelectorAll('[data-action="zoom-in"], [data-action="zoom-out"]').forEach((button) => {
+      button.addEventListener('click', () => {
+        const step = button.dataset.action === 'zoom-in' ? 0.1 : -0.1;
+        entry.zoom = clamp(Math.round((entry.zoom + step) * 10) / 10, 0.7, 1.4);
+        applyZoom();
+      });
+    });
+
+    const printButton = body.querySelector('[data-action="print"]');
+    if (printButton) printButton.addEventListener('click', () => window.print());
+
+    const scroll = body.querySelector('.resume-scroll');
+    if (scroll) {
+      entry.resumeUpdate = () => {
+        const more =
+          scroll.scrollHeight > scroll.clientHeight + 2 &&
+          scroll.scrollTop + scroll.clientHeight < scroll.scrollHeight - 2;
+        entry.el.classList.toggle('resume-more', more);
+      };
+      scroll.addEventListener('scroll', entry.resumeUpdate, { passive: true });
+      requestAnimationFrame(entry.resumeUpdate);
+    }
   }
 
   async function copyEmail() {

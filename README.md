@@ -67,7 +67,8 @@ Everything shown in the windows comes from **`js/data.js`**:
 - `skillCategories`, `coreStack`: Skills window.
 - `featuredProject`, `projects`, `projectFilters`: Projects window.
 - `github`: GitHub profile and repository list.
-- `profile.resumeFile`, `profile.resumeName`: the PDF path and filename for the embedded viewer.
+- `profile.resumeFile`, `profile.resumeName`: the real PDF path and filename used by the Résumé window's Download and Open PDF links.
+- `resume`: the prepared copy of the résumé rendered inside the Résumé window.
 
 Markup lives in `js/views.js` (one render function per app) and behavior in `js/app.js`
 (window manager, dock, overview, gestures, clock, toasts). Theme tokens and all layout are
@@ -101,5 +102,5 @@ README.md
 - The welcome toast appears once per browser (`localStorage` key `hari-welcome`).
 - Copy-email uses the Clipboard API with a `execCommand` fallback.
 - External links open in a new tab with `rel="noopener noreferrer"`.
-- The Résumé window embeds the real PDF from
-  `assets/docs/Hari_Vinayak_Geepalem_Resume.pdf`; Download and Open PDF use the same file.
+- The Résumé window renders a prepared copy of the résumé; Download and Open PDF use the real
+  `assets/docs/Hari_Vinayak_Geepalem_Resume.pdf`.

@@ -53,12 +53,12 @@ window.HARI = (() => {
       id: 'projects',
       label: 'Projects',
       title: 'Projects · ~/workspace',
-      subtitle: '8 projects · 2 production systems',
+      subtitle: '7 projects · 3 production systems',
       icon: 'projects.png',
       width: 940,
       height: 720,
       shortcut: 'Super+3',
-      keywords: 'projects llmbridge hclms aifir nstr girgit dualstt whatsapp crime code workspace'
+      keywords: 'projects llmbridge hclms aifir nstr girgit dualstt whatsapp code workspace'
     },
     {
       id: 'contact',
@@ -254,7 +254,7 @@ window.HARI = (() => {
       badge: 'Production',
       categories: ['production'],
       year: '2026',
-      icon: 'postgis.png',
+      icon: 'nstr.png',
       description:
         'Node/Express/TypeScript + PostGIS backend (~15 route groups, GIST migrations, Docker Compose) with a native Kotlin/Compose Android app: offline MBTiles, SQLite sync, GNSS anti-tamper time, sensor telemetry, multi-photo incident reporting.',
       tech: ['Node.js', 'Express 5', 'TypeScript', 'PostGIS', 'Kotlin', 'MapLibre'],
@@ -266,7 +266,7 @@ window.HARI = (() => {
       badge: 'Open Source',
       categories: ['open-source'],
       year: '2025',
-      icon: 'vscode.png',
+      icon: 'girgit.png',
       description:
         'Privacy-first, keyboard-driven desktop overlay for ChatGPT & Gemini that stays invisible to screen sharing and recording. Electron + C++ native add-on with local OCR and system audio, no telemetry.',
       tech: ['Electron', 'JavaScript', 'C++'],
@@ -295,18 +295,6 @@ window.HARI = (() => {
         'C++ daemon that captures mic + system audio, mixes them in real time and streams transcripts over WebSockets.',
       tech: ['C++', 'WebSockets', 'Audio'],
       repo: 'https://github.com/BOT-HARI-01/DualSTT'
-    },
-    {
-      id: 'crime',
-      name: 'Crime Rate Prediction (India)',
-      badge: 'For Fun',
-      categories: ['for-fun'],
-      year: '2025',
-      icon: 'python.png',
-      description:
-        'Predicting crime rates across Indian states with SVR, GeoJSON visualisation and a Jupyter/ML workflow.',
-      tech: ['Python', 'scikit-learn', 'Jupyter', 'GeoJSON'],
-      repo: 'https://github.com/BOT-HARI-01/crime-rate-prediction-india'
     }
   ];
 
@@ -314,8 +302,7 @@ window.HARI = (() => {
     { id: 'all', label: 'All' },
     { id: 'open-source', label: 'Open Source' },
     { id: 'production', label: 'Production' },
-    { id: 'ai', label: 'AI' },
-    { id: 'for-fun', label: 'For Fun' }
+    { id: 'ai', label: 'AI' }
   ];
 
   const github = {
