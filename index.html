@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#17141d">
+  <title>Hari Vinayak — Full-Stack Developer</title>
+  <meta name="description" content="The interactive Ubuntu desktop portfolio of Geepalem Hari Vinayak — full-stack developer building web products, voice kiosks and AI tools.">
+  <link rel="icon" type="image/png" href="assets/img/favicon.png">
+  <link rel="preload" as="image" href="assets/img/wallpaper.jpg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Ubuntu:wght@400;500;700&family=Ubuntu+Mono:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div id="desktop">
+    <div id="wallpaper" aria-hidden="true"></div>
+
+    <!-- ── GNOME top bar ─────────────────────────────────────── -->
+    <header id="topbar">
+      <div class="topbar-left">
+        <button id="activities-btn" class="topbar-btn activities" type="button"
+                aria-expanded="false" aria-controls="overview" title="Activities overview (Super)">
+          Activities
+        </button>
+      </div>
+
+      <div class="topbar-center">
+        <button id="clock-btn" class="topbar-btn clock" type="button"
+                aria-expanded="false" aria-controls="calendar-popover" aria-label="Open calendar">
+          <span id="clock">Dec 5 22:46</span>
+        </button>
+        <div id="calendar-popover" class="popover calendar" hidden>
+          <div class="cal-head">
+            <button class="cal-nav" type="button" data-cal="prev" aria-label="Previous month">‹</button>
+            <strong id="cal-title">December 2026</strong>
+            <button class="cal-nav" type="button" data-cal="next" aria-label="Next month">›</button>
+          </div>
+          <div class="cal-weekdays" aria-hidden="true">
+            <span>S</span><span>M</span><span>T</span><span>W</span><span>T</span><span>F</span><span>S</span>
+          </div>
+          <div id="cal-grid" class="cal-grid" role="grid" aria-label="Calendar"></div>
+          <div class="cal-foot">
+            <span>hari@ubuntu</span>
+            <span class="cal-today-label">today</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="topbar-right">
+        <button class="tray-item" type="button" data-tip="Wi-Fi — Connected" aria-label="Wi-Fi, connected">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M1.6 5.9a13.2 13.2 0 0 1 12.8 0"/>
+            <path d="M4.1 8.8a9 9 0 0 1 7.8 0"/>
+            <path d="M6.6 11.6a4.5 4.5 0 0 1 2.8 0"/>
+            <circle cx="8" cy="13.9" r=".9" fill="currentColor" stroke="none"/>
+          </svg>
+        </button>
+        <button class="tray-item" type="button" data-tip="Volume — 74%" aria-label="Volume 74 percent">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2 6h2.3L8 3.1v9.8L4.3 10H2z"/>
+            <path d="M10.1 5.6a3.4 3.4 0 0 1 0 4.8"/>
+            <path d="M12.2 3.5a6.2 6.2 0 0 1 0 9"/>
+          </svg>
+        </button>
+        <button class="tray-item battery" type="button" data-tip="Battery — 86%" aria-label="Battery 86 percent">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="1" y="4.6" width="11.4" height="6.8" rx="1.5"/>
+            <rect x="13.1" y="6.7" width="1.5" height="2.6" rx=".7" fill="currentColor" stroke="none"/>
+            <rect x="2.5" y="6.1" width="6.4" height="3.8" rx=".6" fill="currentColor" stroke="none"/>
+          </svg>
+          <span class="battery-label">86%</span>
+        </button>
+        <button class="tray-item power" type="button" data-tip="Power" aria-label="Power options">
+          <svg viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 1.8v5.4"/>
+            <path d="M4.7 4.2a5.1 5.1 0 1 0 6.6 0"/>
+          </svg>
+        </button>
+        <button id="quick-settings-btn" class="tray-item chevron" type="button"
+                data-tip="Quick Settings" aria-label="Quick settings" aria-expanded="false"
+                aria-controls="quick-settings">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3.7 6.2 8 10.5l4.3-4.3"/></svg>
+        </button>
+
+        <div id="quick-settings" class="popover quick-settings" hidden>
+          <div class="qs-title">Quick Settings</div>
+          <div class="qs-grid">
+            <button class="qs-pill on" type="button" data-qs-toggle aria-pressed="true">
+              <span class="qs-indicator"></span> Wi-Fi
+            </button>
+            <button class="qs-pill" type="button" data-qs-toggle aria-pressed="false">
+              <span class="qs-indicator"></span> Bluetooth
+            </button>
+            <button class="qs-pill" type="button" data-qs-toggle aria-pressed="false">
+              <span class="qs-indicator"></span> Night Light
+            </button>
+            <button class="qs-pill on" type="button" data-qs-toggle aria-pressed="true">
+              <span class="qs-indicator"></span> Airplane
+            </button>
+          </div>
+          <label class="qs-slider">
+            <span>Brightness</span>
+            <input type="range" min="10" max="100" value="78" aria-label="Brightness">
+          </label>
+          <label class="qs-slider">
+            <span>Volume</span>
+            <input type="range" min="0" max="100" value="74" aria-label="Volume">
+          </label>
+          <div class="qs-foot"><span>86% · charging</span><span>hari@ubuntu</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- ── Ubuntu dock ───────────────────────────────────────── -->
+    <nav id="dock" aria-label="Applications">
+      <button class="dock-item" type="button" data-app="about" aria-label="About">
+        <span class="running-dot" aria-hidden="true"></span>
+        <img src="assets/icons/about.png" alt="" draggable="false">
+        <span class="tip">About <kbd>Super+1</kbd></span>
+      </button>
+      <button class="dock-item" type="button" data-app="skills" aria-label="Skills">
+        <span class="running-dot" aria-hidden="true"></span>
+        <img src="assets/icons/skills.png" alt="" draggable="false">
+        <span class="tip">Skills <kbd>Super+2</kbd></span>
+      </button>
+      <button class="dock-item" type="button" data-app="projects" aria-label="Projects">
+        <span class="running-dot" aria-hidden="true"></span>
+        <img src="assets/icons/projects.png" alt="" draggable="false">
+        <span class="tip">Projects <kbd>Super+3</kbd></span>
+      </button>
+      <button class="dock-item" type="button" data-app="contact" aria-label="Contact">
+        <span class="running-dot" aria-hidden="true"></span>
+        <img src="assets/icons/contact.png" alt="" draggable="false">
+        <span class="tip">Contact <kbd>Super+4</kbd></span>
+      </button>
+      <button class="dock-item" type="button" data-app="github" aria-label="GitHub">
+        <span class="running-dot" aria-hidden="true"></span>
+        <img src="assets/icons/github-white.png" alt="" draggable="false">
+        <span class="tip">GitHub <kbd>Super+5</kbd></span>
+      </button>
+      <button class="dock-item" type="button" data-app="resume" aria-label="Résumé">
+        <span class="running-dot" aria-hidden="true"></span>
+        <img src="assets/icons/resume.png" alt="" draggable="false">
+        <span class="tip">Résumé <kbd>Super+6</kbd></span>
+      </button>
+      <span class="dock-divider" aria-hidden="true"></span>
+      <button id="apps-btn" class="dock-item dock-apps" type="button" aria-label="Show applications" aria-expanded="false">
+        <img src="assets/icons/apps.png" alt="" draggable="false">
+        <span class="tip">Show Applications</span>
+      </button>
+    </nav>
+
+    <!-- ── Window layer ──────────────────────────────────────── -->
+    <main id="windows" aria-label="Open windows"></main>
+
+    <!-- ── GNOME Activities overview ─────────────────────────── -->
+    <div id="overview" hidden aria-label="Activities overview">
+      <div class="overview-shell">
+        <div class="overview-search-wrap">
+          <label class="overview-search">
+            <span class="search-glyph" aria-hidden="true"></span>
+            <input id="overview-search" type="text" placeholder="Type to search"
+                   autocomplete="off" spellcheck="false" aria-label="Search apps and windows"
+                   aria-controls="overview-results" aria-expanded="false" role="combobox">
+          </label>
+          <div id="overview-results" class="overview-results" role="listbox" aria-label="Search results" hidden></div>
+        </div>
+
+        <div id="overview-content" class="overview-content"></div>
+
+        <div class="overview-footer">
+          <div id="workspace-strip" class="workspace-strip" role="group" aria-label="Workspaces"></div>
+          <p class="overview-hint">Press <kbd>Esc</kbd> or click the wallpaper to close</p>
+        </div>
+      </div>
+    </div>
+
+    <div id="desktop-hint" class="desktop-hint" role="status" hidden>
+      3-finger swipe up · or press <kbd>Super</kbd> · for Activities
+    </div>
+
+    <div id="toasts" aria-live="polite" aria-atomic="false"></div>
+  </div>
+
+  <script src="js/data.js" defer></script>
+  <script src="js/views.js" defer></script>
+  <script src="js/app.js" defer></script>
+</body>
+</html>
